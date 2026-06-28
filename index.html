@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saurabh Kushwaha — CS Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  [data-theme="dark"] {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #1a1a24;
+    --accent: #6c63ff;
+    --accent2: #a78bfa;
+    --text: #f0f0f8;
+    --muted: #8888aa;
+    --border: rgba(108,99,255,0.15);
+    --border-card: rgba(255,255,255,0.07);
+    --nav-bg: rgba(10,10,15,0.88);
+    --tag-bg: rgba(108,99,255,0.1);
+    --tag-border: rgba(108,99,255,0.2);
+    --skill-bg: #1a1a24;
+    --skill-border: rgba(255,255,255,0.07);
+    --icon-bg: #1a1a24;
+    --hero-grad: radial-gradient(ellipse 60% 50% at 80% 50%, rgba(108,99,255,0.12) 0%, transparent 70%);
+    --toggle-bg: #1a1a24;
+    --toggle-border: rgba(108,99,255,0.3);
+  }
+  [data-theme="light"] {
+    --bg: #f5f5fa;
+    --bg2: #ffffff;
+    --bg3: #eeeef6;
+    --accent: #5b52e8;
+    --accent2: #7c6af0;
+    --text: #0f0f1a;
+    --muted: #5a5a7a;
+    --border: rgba(91,82,232,0.15);
+    --border-card: rgba(0,0,0,0.07);
+    --nav-bg: rgba(245,245,250,0.92);
+    --tag-bg: rgba(91,82,232,0.08);
+    --tag-border: rgba(91,82,232,0.18);
+    --skill-bg: #eeeef6;
+    --skill-border: rgba(0,0,0,0.07);
+    --icon-bg: #eeeef6;
+    --hero-grad: radial-gradient(ellipse 60% 50% at 80% 50%, rgba(91,82,232,0.08) 0%, transparent 70%);
+    --toggle-bg: #ffffff;
+    --toggle-border: rgba(91,82,232,0.25);
+  }
+  :root { --font: 'Space Grotesk', sans-serif; --mono: 'JetBrains Mono', monospace; }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    background: var(--bg); color: var(--text);
+    line-height: 1.6; overflow-x: hidden;
+    transition: background 0.25s, color 0.25s;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 3rem;
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.25s, border-color 0.25s;
+  }
+  .nav-logo { font-family: var(--font); font-size: 15px; font-weight: 600; color: var(--accent2); text-decoration: none; transition: opacity 0.2s; }
+  .nav-logo:hover { opacity: 0.75; }
+  .nav-right { display: flex; align-items: center; gap: 2rem; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; color: var(--muted);
+    text-decoration: none; text-transform: uppercase; letter-spacing: 0.1em; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent2); }
+
+  .theme-toggle {
+    width: 36px; height: 36px; border-radius: 8px;
+    border: 1px solid var(--toggle-border);
+    background: var(--toggle-bg);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; flex-shrink: 0;
+  }
+  .theme-toggle:hover { border-color: var(--accent2); }
+  .theme-toggle svg { width: 16px; height: 16px; color: var(--text); transition: color 0.2s; }
+  .icon-sun { display: none; }
+  .icon-moon { display: block; }
+  [data-theme="light"] .icon-sun { display: block; }
+  [data-theme="light"] .icon-moon { display: none; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 3rem 4rem; position: relative; overflow: hidden;
+  }
+  .hero::before { content: ''; position: absolute; inset: 0; background: var(--hero-grad); pointer-events: none; }
+  .hero-eyebrow {
+    font-family: var(--mono); font-size: 13px; color: var(--accent2);
+    letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before { content: ''; display: inline-block; width: 32px; height: 1px; background: var(--accent); }
+  h1 { font-size: clamp(3rem, 8vw, 6rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+  h1 .dim { color: var(--muted); font-weight: 300; }
+  .hero-desc { font-size: 1.125rem; color: var(--muted); max-width: 560px; margin-bottom: 2.5rem; line-height: 1.7; }
+  .hero-desc strong { color: var(--accent2); font-weight: 500; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.75rem; font-family: var(--font);
+    font-size: 14px; font-weight: 600; letter-spacing: 0.03em;
+    text-decoration: none; border-radius: 6px; transition: all 0.2s; cursor: pointer; border: none;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border-card); }
+  .btn-outline:hover { border-color: var(--accent2); color: var(--accent2); }
+  .btn-phone { background: transparent; color: var(--text); border: 1px solid var(--border-card); }
+  .btn-phone:hover { border-color: #22c55e; color: #22c55e; }
+
+  .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--border); }
+  .stat-num { font-size: 2.25rem; font-weight: 700; color: var(--accent2); letter-spacing: -0.03em; }
+  .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.25rem; }
+
+  /* SECTIONS */
+  section { padding: 6rem 3rem; max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.75rem; }
+  h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 3rem; line-height: 1.2; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+  .project-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    position: relative; overflow: hidden;
+    text-decoration: none; color: inherit;
+    display: flex; flex-direction: column;
+    cursor: pointer;
+  }
+  .project-card:hover { border-color: rgba(108,99,255,0.45); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(108,99,255,0.12); }
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .project-card:hover::before { opacity: 1; }
+  .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
+  .project-number { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.1em; }
+  .project-arrow { font-size: 16px; color: var(--muted); transition: color 0.2s, transform 0.2s; opacity: 0; }
+  .project-card:hover .project-arrow { opacity: 1; color: var(--accent2); transform: translate(2px, -2px); }
+  .project-title { font-size: 1.125rem; font-weight: 600; margin-bottom: 0.75rem; }
+  .project-desc { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 1.25rem; flex: 1; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag { font-family: var(--mono); font-size: 11px; padding: 0.25rem 0.6rem; background: var(--tag-bg); color: var(--accent2); border-radius: 4px; border: 1px solid var(--tag-border); }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .skill-group { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; }
+  .skill-group-title { font-size: 11px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+  .skill-group-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .skill-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-pill { font-size: 13px; padding: 0.3rem 0.75rem; background: var(--skill-bg); color: var(--text); border-radius: 99px; border: 1px solid var(--skill-border); }
+
+  /* TRAINING */
+  .training-item { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; display: flex; align-items: flex-start; gap: 1.25rem; }
+  .training-icon { width: 40px; height: 40px; background: rgba(108,99,255,0.12); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; }
+  .training-title { font-size: 15px; font-weight: 600; margin-bottom: 0.25rem; }
+  .training-sub { font-size: 13px; color: var(--muted); margin-bottom: 0.5rem; }
+  .activity-badge { background: rgba(167,139,250,0.15); color: var(--accent2); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.25rem 0.6rem; border-radius: 4px; border: 1px solid rgba(167,139,250,0.25); white-space: nowrap; }
+
+  /* CONTACT */
+  .contact-bar { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 3rem; display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .contact-text h2 { margin-bottom: 0.5rem; }
+  .contact-text p { color: var(--muted); max-width: 400px; }
+  .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
+  .contact-link { display: flex; align-items: center; gap: 0.75rem; color: var(--muted); font-size: 14px; text-decoration: none; transition: color 0.2s; }
+  .contact-link:hover { color: var(--accent2); }
+  .contact-link-icon { width: 32px; height: 32px; background: var(--icon-bg); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; border: 1px solid var(--border); flex-shrink: 0; }
+
+  footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+  .hint-text { font-size: 13px; color: var(--muted); margin-top: 1rem; font-style: italic; }
+
+  /* HAMBURGER */
+  .hamburger {
+    display: none;
+    flex-direction: column; justify-content: center; align-items: center;
+    gap: 5px; width: 36px; height: 36px;
+    background: var(--toggle-bg); border: 1px solid var(--toggle-border);
+    border-radius: 8px; cursor: pointer; flex-shrink: 0;
+    transition: border-color 0.2s;
+  }
+  .hamburger:hover { border-color: var(--accent2); }
+  .hamburger span {
+    display: block; width: 16px; height: 1.5px;
+    background: var(--text); border-radius: 2px;
+    transition: all 0.25s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* MOBILE DRAWER */
+  .mobile-menu {
+    display: none;
+    position: fixed; top: 61px; left: 0; right: 0; z-index: 99;
+    background: var(--nav-bg);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 1.25rem 1.5rem;
+    flex-direction: column; gap: 0;
+    transition: background 0.25s;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    display: block; padding: 0.85rem 0;
+    font-size: 15px; font-weight: 500; color: var(--muted);
+    text-decoration: none; text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.2s;
+  }
+  .mobile-menu a:last-child { border-bottom: none; }
+  .mobile-menu a:hover { color: var(--accent2); }
+
+  @media (max-width: 640px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero, section { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .contact-bar { flex-direction: column; }
+    .hero { padding: 7rem 1.25rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Saurabh Kushwaha</a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#training">Training</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light/dark theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile dropdown menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#projects" onclick="closeMenu()">Projects</a>
+  <a href="#skills" onclick="closeMenu()">Skills</a>
+  <a href="#training" onclick="closeMenu()">Training</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">B.Tech CSE · IKGPTU Mohali · CGPA 8.91</div>
+  <h1>Saurabh<br><span class="dim">Kushwaha</span></h1>
+  <p class="hero-desc">
+    Building <strong>immersive 3D visualizations</strong>, native Android apps, and AI-assisted tools.
+    A <strong>passionate learner</strong> who loves turning complex systems into intuitive experiences —
+    always exploring new technologies and pushing creative boundaries.
+  </p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="https://github.com/SaurabhKushwaha001" target="_blank">GitHub ↗</a>
+    <a class="btn btn-outline" href="https://linkedin.com/in/saurabh-kushwaha-84676a187" target="_blank">LinkedIn ↗</a>
+    <a class="btn btn-phone" href="tel:+917340840824">📞 +91 73408 40824</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-num">8.91</div><div class="stat-label">CGPA</div></div>
+    <div><div class="stat-num">3+</div><div class="stat-label">Projects built</div></div>
+    <div><div class="stat-num">2</div><div class="stat-label">Platforms</div></div>
+    <div><div class="stat-num">2027</div><div class="stat-label">Graduating</div></div>
+  </div>
+</div>
+
+<section id="projects">
+  <div class="section-eyebrow">what I've built</div>
+  <h2>Projects</h2>
+  <div class="projects-grid">
+
+    <a class="project-card" href="https://github.com/SaurabhKushwaha001/CodeCity-Pro" target="_blank">
+      <div class="project-header">
+        <div class="project-number">01</div>
+        <span class="project-arrow">↗</span>
+      </div>
+      <div class="project-title">CodeCity Pro</div>
+      <div class="project-desc">A 3D software visualization tool that maps GitHub repositories into interactive urban landscapes based on code metrics. Features a risk-scoring model to visually highlight high-complexity areas for technical debt identification.</div>
+      <div class="project-tags">
+        <span class="tag">React</span><span class="tag">Three.js</span><span class="tag">GitHub API</span><span class="tag">3D Visualization</span>
+      </div>
+    </a>
+
+    <a class="project-card" href="https://github.com/SaurabhKushwaha001/Course-Learning-App" target="_blank">
+      <div class="project-header">
+        <div class="project-number">02</div>
+        <span class="project-arrow">↗</span>
+      </div>
+      <div class="project-title">Course Learning App</div>
+      <div class="project-desc">Android application enabling users to browse and access course content through an intuitive interface. Includes secure Firebase Authentication, responsive UI via Jetpack Compose, and seamless Navigation Compose transitions.</div>
+      <div class="project-tags">
+        <span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Firebase</span><span class="tag">Material 3</span>
+      </div>
+    </a>
+
+    <a class="project-card" href="https://github.com/SaurabhKushwaha001/Voice-Reminder-App" target="_blank">
+      <div class="project-header">
+        <div class="project-number">03</div>
+        <span class="project-arrow">↗</span>
+      </div>
+      <div class="project-title">Voice Reminder App</div>
+      <div class="project-desc">AI-assisted Android app for personalized voice reminders and scheduled notifications from contacts. Built with Google AI Studio for prototyping, Firebase Cloud + Room DB for storage, and real-time scheduling.</div>
+      <div class="project-tags">
+        <span class="tag">Kotlin</span><span class="tag">Firebase</span><span class="tag">Room DB</span><span class="tag">AI Assisted</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-eyebrow">toolkit</div>
+  <h2>Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-list"><span class="skill-pill">Kotlin</span><span class="skill-pill">C++</span><span class="skill-pill">SQL</span></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Android</div>
+      <div class="skill-list"><span class="skill-pill">Jetpack Compose</span><span class="skill-pill">Android SDK</span><span class="skill-pill">Material 3</span><span class="skill-pill">Navigation Compose</span></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Web</div>
+      <div class="skill-list"><span class="skill-pill">React.js</span><span class="skill-pill">Three.js</span></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">APIs & Networking</div>
+      <div class="skill-list"><span class="skill-pill">REST APIs</span><span class="skill-pill">Retrofit</span></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Databases</div>
+      <div class="skill-list"><span class="skill-pill">SQLite</span><span class="skill-pill">Firebase Auth</span><span class="skill-pill">MySQL</span></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Tools & Core CS</div>
+      <div class="skill-list"><span class="skill-pill">Git / GitHub</span><span class="skill-pill">Android Studio</span><span class="skill-pill">OOP</span><span class="skill-pill">DBMS</span><span class="skill-pill">DSA</span><span class="skill-pill">OS</span><span class="skill-pill">CN</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="training">
+  <div class="section-eyebrow">experience & learning</div>
+  <h2>Training & Activities</h2>
+  <div style="display: flex; flex-direction: column; gap: 1rem;">
+    <div class="training-item">
+      <div class="training-icon">📱</div>
+      <div>
+        <div class="training-title">Summer Training — Android Development</div>
+        <div class="training-sub">PG Tech</div>
+        <div style="font-size: 14px; color: var(--muted);">Built Android applications using Kotlin and Android Studio through hands-on training projects. Worked with Jetpack Compose, navigation, and modern Android development fundamentals.</div>
+      </div>
+    </div>
+    <div class="training-item">
+      <div class="training-icon">🔐</div>
+      <div>
+        <div class="training-title">Bootcamp — Mobile Malware Detection & Forensics</div>
+        <div class="training-sub">Security Workshop</div>
+        <div style="font-size: 14px; color: var(--muted);">Learned fundamentals of mobile malware analysis, forensic investigation, and mobile security concepts.</div>
+      </div>
+    </div>
+    <div class="training-item">
+      <div>
+        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+          <div class="training-title" style="margin: 0;">Marketing Member — AIESEC Chandigarh</div>
+          <span class="activity-badge">6 months</span>
+        </div>
+        <div style="font-size: 14px; color: var(--muted);">Collaborated with cross-functional teams on marketing campaigns. Developed communication, teamwork, and stakeholder management skills in a deadline-driven environment.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-bar">
+    <div class="contact-text">
+      <div class="section-eyebrow" style="margin-bottom: 0.5rem;">let's connect</div>
+      <h2 style="margin-bottom: 0.5rem;">Open to opportunities</h2>
+      <p>Currently a 3rd-year CSE student at IKGPTU Mohali looking for internships, collaborations, and interesting problems to solve.</p>
+    </div>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:saurabhkush27@gmail.com">
+        <div class="contact-link-icon">✉</div>saurabhkush27@gmail.com
+      </a>
+      <a class="contact-link" href="tel:+917340840824">
+        <div class="contact-link-icon">📞</div>+91 73408 40824
+      </a>
+      <a class="contact-link" href="https://github.com/SaurabhKushwaha001" target="_blank">
+        <div class="contact-link-icon" style="font-family: var(--mono); font-size: 11px; font-weight: 600;">GH</div>github.com/SaurabhKushwaha001
+      </a>
+      <a class="contact-link" href="https://linkedin.com/in/saurabh-kushwaha-84676a187" target="_blank">
+        <div class="contact-link-icon" style="font-size: 12px; font-weight: 700;">in</div>linkedin.com/in/saurabh-kushwaha-84676a187
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Saurabh Kushwaha</footer>
+
+<script>
+  function toggleTheme() {
+    const root = document.documentElement;
+    root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  }
+  function toggleMenu() {
+    const btn = document.getElementById('hamburger');
+    const menu = document.getElementById('mobileMenu');
+    btn.classList.toggle('open');
+    menu.classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('hamburger').classList.remove('open');
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+</script>
+</body>
+</html>
