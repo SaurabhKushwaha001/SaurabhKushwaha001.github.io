@@ -36,7 +36,7 @@ $ cat stack.json
 {
   "mobile"    : ["Kotlin", "Jetpack Compose", "Android SDK", "Firebase"],
   "web"       : ["React.js", "Three.js"],
-  "languages" : ["Kotlin", "C++", "SQL"],
+  "languages" : ["Kotlin", "Rust", "C++", "SQL"],
   "tools"     : ["Git", "Android Studio", "REST APIs", "Room DB"]
 }
 ```
@@ -47,9 +47,10 @@ $ cat stack.json
 $ ls projects/
 ```
 ```
-📁 CodeCity-Pro          →  3D GitHub repo visualizer
-📁 Course-Learning-App   →  Android e-learning app
-📁 Voice-Reminder-App    →  AI-assisted voice reminder app
+📁 ksp-gateway             →  Zero-trust pre-commit security gateway (Rust)
+📁 CodeCity-Pro            →  3D GitHub repo visualizer · live at codecity-wmqi.onrender.com
+📁 YT-cource-tracker       →  Android course learning app
+📁 EchoTime                →  AI-assisted voice reminder app
 ```
 
 ---
